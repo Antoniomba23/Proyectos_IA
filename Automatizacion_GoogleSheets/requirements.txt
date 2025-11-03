@@ -1,0 +1,3 @@
+# Añade aquí las dependencias de Python, por ejemplo:
+# gspread==6.0.0
+# google-auth==2.35.0

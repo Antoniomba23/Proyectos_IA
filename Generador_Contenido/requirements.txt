@@ -1,0 +1,3 @@
+# Añade aquí las dependencias de Python, por ejemplo:
+# openai==1.0.0
+# pillow==11.0.0

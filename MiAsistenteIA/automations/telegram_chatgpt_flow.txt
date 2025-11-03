@@ -1,0 +1,39 @@
+# Flujo: Responder mensajes de Telegram con IA (Make + OpenAI)
+
+## Qué hace
+- Escucha nuevos mensajes en un bot de Telegram.
+- Envía el contenido a OpenAI (ChatGPT) para generar una respuesta.
+- Devuelve la respuesta al mismo chat de Telegram.
+
+## Herramientas usadas
+- Make (escenarios sin código) – https://www.make.com
+- Telegram Bot (módulos Watch Messages y Send a Message)
+- OpenAI (módulo Create a completion) – API key desde https://platform.openai.com/account/api-keys
+
+## Pasos de configuración en Make
+1) Crear escenario: "Create a new scenario".
+2) Primer módulo: Telegram Bot → "Watch Messages" (elige tu bot y el tipo de actualización).
+3) Segundo módulo: OpenAI → "Create a completion".
+   - Prompt: combina el mensaje de Telegram con tu identidad de asistente (p.ej., Nova) y el estilo.
+   - Modelo: elige uno disponible en tu cuenta.
+   - API Key: usa tu clave privada (no la compartas).
+4) Tercer módulo: Telegram Bot → "Send a Message".
+   - Chat ID: mapea el ID del mensaje entrante.
+   - Text: usa la salida del módulo de OpenAI.
+5) Conecta los módulos en orden: Telegram (Watch) → OpenAI (Completion) → Telegram (Send).
+6) "Run once" para probar y enviar un mensaje a tu bot.
+
+## Notas y seguridad
+- No subas tu API key a repositorios públicos.
+- Revisa límites del plan gratuito de Make y del proveedor de IA.
+- Añade manejos de errores en Make (routers, filtros, o condiciones para vacíos).
+
+## Ideas de mejora
+- Personalizar el prompt según el usuario (saludo con nombre si está disponible).
+- Guardar cada interacción en Google Sheets (nuevo módulo Sheets → Add a row).
+- Respuestas con formatos (bullet points, secciones) acordes al asistente Nova.
+- Filtro para ignorar comandos o mensajes vacíos.
+
+## Estado
+- Diseñado y listo para implementar.
+- Próximo: añadir almacenamiento en Google Sheets y plantillas de prompt.

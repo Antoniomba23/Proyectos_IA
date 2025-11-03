@@ -1,0 +1,24 @@
+# Entorno y dependencias
+.venv/
+venv/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Config/Secretos
+.env
+.env.*
+
+# Logs y caché
+*.log
+.cache/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Artefactos de datos
+data/**/*.tmp
+data/**/*.cache
